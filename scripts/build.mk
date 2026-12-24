@@ -247,7 +247,7 @@ $(obj)/%.i: $(src)/%.cc FORCE
 # Convert sounds (audio to .cpp)
 # ---------------------------------------------------------------------------
 
-%.snd.cpp: % FORCE
+$(obj)/%.snd.cpp: $(src)/% FORCE
 	../../convert.sh -C $< $@
 #	$(call if_changed_dep,as_s_S)        TODO! Reference, delete once implemented below
 

@@ -13,6 +13,8 @@ obj_snd := $(patsubst $(cur_dir)%,%,$(wildcard ../../config/_default_cfg_src_/re
 
 obj-y := $(obj_snd:=.snd.o) $(obj_snd:=.snd.cpp) $(obj_c:.c=.o) $(obj_s:.S=.o) $(obj_cpp:.cpp=.o)
 
+$(addprefix $(obj)/,$(addsuffix .snd.o,$(obj_snd))): $(addprefix $(obj)/,$(addsuffix .snd.cpp,$(obj_snd)))
+
 obj-y += a2dp_codecs/
 
 ifeq ($(A2DP_AAC_ON),1)
